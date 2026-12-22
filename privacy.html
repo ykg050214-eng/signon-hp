@@ -1,138 +1,630 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, follow">
-<title>プライバシーポリシー｜SIGNON</title>
-<link rel="stylesheet" href="styles.css?v=design-polish-20260607" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7NLXPDD8VJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7NLXPDD8VJ');
+
+  // LINE体験申込ボタンのクリック計測
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href*="lin.ee"], a[href*="line.me"]');
+    if (!a) return;
+    gtag('event', 'generate_lead', {
+      method: 'LINE',
+      link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50),
+      page_path: location.pathname,
+      transport_type: 'beacon'
+    });
+  });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>個人情報保護方針｜小学生のAI教室 SIGNON（サイノーン）</title>
+<meta name="description" content="小学生のためのAI教室SIGNON（サイノーン）の個人情報の取り扱い、Cookie・Googleアナリティクスの利用、外部送信についてご案内します。">
+<link rel="canonical" href="https://signon.yu-know.com/privacy.html">
+<meta property="og:url" content="https://signon.yu-know.com/privacy.html">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SIGNON（サイノーン）">
+<meta property="og:title" content="個人情報保護方針｜小学生のAI教室 SIGNON（サイノーン）">
+<meta property="og:description" content="小学生のためのAI教室SIGNON（サイノーン）の個人情報の取り扱い、Cookie・Googleアナリティクスの利用、外部送信についてご案内します。">
+<meta property="og:image" content="https://signon.yu-know.com/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  .doc { padding: clamp(60px, 8vw, 100px) 0 clamp(40px, 5vw, 80px); }
-  .doc__inner { display: grid; grid-template-columns: 0.6fr 1.4fr; gap: 64px; max-width: 1100px; margin: 0 auto; }
-  .doc__title { margin: 18px 0 0; }
-  .doc__meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-mute); margin-top: 28px; letter-spacing: 0.04em; }
-  .doc__nav { position: sticky; top: 100px; align-self: start; }
-  .doc__nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .doc__nav a { font-size: 13px; color: var(--ink-soft); padding: 6px 0; border-left: 2px solid var(--line); padding-left: 14px; transition: color .2s, border-color .2s; }
-  .doc__nav a:hover, .doc__nav a.active { color: var(--coral-deep); border-color: var(--coral); }
-  .doc__body h2 { font-family: var(--font-display); font-weight: 900; font-size: clamp(20px, 2vw, 26px); margin: 48px 0 14px; line-height: 1.3; }
-  .doc__body h2:first-child { margin-top: 0; }
-  .doc__body p { font-size: 15px; line-height: 1.95; color: var(--ink-soft); margin: 0 0 14px; }
-  .doc__body ul { padding-left: 22px; color: var(--ink-soft); font-size: 15px; line-height: 1.95; }
-  .doc__body ul li { margin-bottom: 6px; }
-  @media (max-width: 800px) {
-    .doc__inner { grid-template-columns: 1fr; gap: 36px; }
-    .doc__nav { position: static; }
-  }
+@charset "UTF-8";
+/* SIGNON 公式サイト 共通スタイル / Studio for Thinking */
+
+:root{
+  --blue-deep:#004AAD;
+  --blue-bright:#5271FF;
+  --orange:#FF914D;
+  --yellow:#FFBD59;
+  --ink:#2A3242;
+  --muted:#5E6A7E;
+  --tint:#F2F5FE;
+  --line:#E3E9F6;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--ink);background:#fff;line-height:1.9;font-size:16px;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'M PLUS Rounded 1c',sans-serif}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue-bright);outline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.narrow{max-width:820px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.nav .brand img{height:34px;width:auto}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a{padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{color:var(--blue-bright)}
+.nav-links a[aria-current="page"]{color:var(--blue-deep);border-bottom-color:var(--orange);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:14px}
+.menu-toggle{display:none}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;border-radius:999px;padding:12px 28px;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 6px 18px rgba(255,145,77,.35);text-align:center;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);background:#ff8134;box-shadow:0 10px 24px rgba(255,145,77,.45)}
+.btn.small{padding:9px 20px;font-size:14px}
+.btn.big{font-size:18px;padding:18px 46px}
+.btn .sub{display:block;font-size:11px;font-weight:500;opacity:.9}
+.btn.ghost{background:#fff;color:var(--blue-deep);border:2px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--blue-bright);background:var(--tint)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:84px 0 96px;overflow:hidden}
+#logo3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--blue-deep);background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:6px 16px;margin-bottom:22px}
+.eyebrow::before{content:"";width:0;height:0;border-left:9px solid var(--blue-bright);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.5;letter-spacing:.02em}
+.hero h1 .u{background:linear-gradient(transparent 68%,var(--yellow) 68%) no-repeat;background-size:0% 100%;animation:mark .7s ease-out .6s forwards}
+@keyframes mark{to{background-size:100% 100%}}
+.lead2{margin:22px 0 8px;font-size:clamp(17px,2.2vw,21px);font-weight:700;color:var(--blue-deep);font-family:'M PLUS Rounded 1c',sans-serif;line-height:1.9}
+.hero-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.hero-note{font-size:13px;color:var(--muted)}
+.hero-anchors{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.anchor{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 22px;display:flex;gap:14px;align-items:center;transition:border-color .2s,transform .2s}
+.anchor:hover{border-color:var(--blue-bright);transform:translateY(-3px)}
+.anchor b{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:20px}
+.anchor div{line-height:1.5}
+.anchor small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.anchor span{font-weight:700;font-size:15px}
+
+/* ---------- page head (下層ページ) ---------- */
+.page-head{background:linear-gradient(170deg,var(--tint),#fff);border-bottom:1px solid var(--line);padding:54px 0 48px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.breadcrumb a:hover{color:var(--blue-bright)}
+.page-head h1{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.5}
+.page-head .en{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:12px;letter-spacing:.28em;color:var(--blue-bright);display:block;margin-bottom:8px}
+.page-head p{color:var(--muted);margin-top:14px;max-width:720px}
+
+/* ---------- sections ---------- */
+section{padding:80px 0}
+section.tight{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-en{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:13px;letter-spacing:.28em;color:var(--blue-bright);display:inline-flex;align-items:center;gap:10px}
+.sec-en::before,.sec-en::after{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sec-en::before{border-left:8px solid var(--blue-deep)}
+.sec-en::after{border-right:8px solid var(--yellow)}
+.sec-head h2{font-size:clamp(23px,3.4vw,33px);font-weight:800;margin-top:10px;line-height:1.6}
+.sec-head p{color:var(--muted);max-width:680px;margin:14px auto 0}
+.bg-tint{background:var(--tint)}
+h3.blk{font-size:20px;font-weight:800;margin:40px 0 12px;padding-left:14px;border-left:5px solid var(--blue-bright)}
+h3.blk:first-child{margin-top:0}
+p+p{margin-top:16px}
+.lead-copy{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:clamp(18px,2.6vw,24px);color:var(--blue-deep);line-height:2}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,74,173,.10)}
+.card .no{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:14px;letter-spacing:.2em;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card .no::before{content:"";width:0;height:0;border-left:10px solid var(--orange);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card p{font-size:14.5px;color:var(--muted)}
+
+/* process steps */
+.steps{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;text-align:center}
+.step .no{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:14px;letter-spacing:.2em}
+.step h3{font-size:20px;font-weight:800;margin:6px 0}
+.step p{font-size:13.5px;color:var(--muted)}
+.arrow{display:grid;place-items:center;color:var(--orange);font-size:26px;font-weight:700}
+.phase{margin-bottom:34px}
+.phase-tag{display:inline-flex;align-items:center;gap:10px;background:var(--blue-deep);color:#fff;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:13px;letter-spacing:.16em;border-radius:999px;padding:7px 20px;margin-bottom:8px}
+.phase-tag em{font-style:normal;background:var(--yellow);color:var(--ink);border-radius:999px;font-size:11px;padding:2px 10px;letter-spacing:.05em}
+.phase-desc{font-size:14px;color:var(--muted);margin-bottom:18px}
+.cycle-note{max-width:720px;margin:40px auto 0;text-align:center;background:#fff;border:2px dashed var(--blue-bright);border-radius:22px;padding:28px 26px}
+.cycle-note b{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:clamp(17px,2.4vw,21px);color:var(--blue-deep);display:block;line-height:1.9}
+.cycle-note p{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* before after */
+.ba-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+.ba-card .emoji{font-size:30px;margin-bottom:12px}
+.ba-row{display:grid;gap:8px}
+.ba-b,.ba-a{border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;line-height:1.6}
+.ba-b{background:#F3F4F7;color:var(--muted)}
+.ba-a{background:var(--tint);color:var(--blue-deep);border:2px solid var(--blue-bright)}
+.ba-arrow{color:var(--orange);font-weight:800;font-size:18px}
+
+/* menu cards */
+.menu-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.menu-visual{aspect-ratio:16/8.4;background:#04143a;overflow:hidden}
+.menu-visual img{width:100%;height:100%;object-fit:cover}
+.menu-body{padding:24px 26px 26px}
+.menu-body .no{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:13px;letter-spacing:.2em}
+.menu-body h3{font-size:20px;font-weight:800;margin:4px 0 8px}
+.menu-body>p{font-size:14.5px;color:var(--muted)}
+.think-point{margin-top:16px;background:var(--tint);border-radius:14px;padding:14px 16px;font-size:13px}
+.think-point b{display:block;color:var(--blue-deep);font-size:12.5px;letter-spacing:.08em;margin-bottom:4px}
+
+/* flow (時系列) */
+.flow{max-width:860px;margin:0 auto}
+.flow-item{display:grid;grid-template-columns:96px 1fr;gap:22px;position:relative;padding-bottom:32px}
+.flow-item:not(:last-child)::before{content:"";position:absolute;left:47px;top:56px;bottom:-6px;width:2px;background:linear-gradient(var(--blue-bright),var(--line))}
+.flow-time{text-align:center}
+.flow-time .clock{width:56px;height:56px;margin:0 auto 6px;border-radius:16px;background:var(--blue-deep);color:#fff;display:grid;place-items:center;font-size:20px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;position:relative;z-index:1;box-shadow:0 6px 16px rgba(0,74,173,.25)}
+.flow-time small{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:12px}
+.flow-body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.flow-body h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.flow-body p{font-size:14px;color:var(--muted)}
+.flow-body .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--blue-deep);background:var(--tint);border-radius:999px;padding:4px 12px}
+
+/* school cards */
+.school{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.school .day{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--blue-deep);color:#fff;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:13px;border-radius:999px;padding:5px 16px}
+.school h3{font-size:22px;font-weight:800}
+.school .en{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:700}
+.school dl{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;font-size:14px}
+.school dt{color:var(--muted);font-size:13px}
+.school dd{font-weight:500}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl th,.tbl td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
+.tbl th{background:var(--tint);color:var(--blue-deep);font-weight:700;width:34%}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:none}
+.tbl .price{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:19px;color:var(--ink)}
+.tbl .off{display:inline-block;margin-left:8px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq h3.blk{margin-bottom:16px}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;display:flex;gap:14px;align-items:baseline;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:19px}
+details p{padding:0 22px 20px 50px;color:var(--muted);font-size:14.5px}
+details[open]{border-color:var(--blue-bright)}
+
+/* 指導体制アイコン */
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start}
+.person .mark{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:var(--tint);border:2px solid var(--blue-bright)}
+.person .mark img{width:40px}
+.person h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.person p{font-size:14.5px;color:var(--muted)}
+
+/* 作品グリッド */
+.work{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.work .thumb{aspect-ratio:4/3;background:var(--tint);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:16px;border-bottom:1px solid var(--line)}
+.work .meta{padding:20px 22px}
+.work .grade{font-size:12px;font-weight:700;color:#fff;background:var(--blue-bright);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:8px}
+.work h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.work p{font-size:13.5px;color:var(--muted)}
+
+/* 保護者の声 */
+.voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.voice .who{font-size:13px;font-weight:700;color:var(--blue-deep);margin-bottom:12px}
+.voice blockquote{font-size:15px;line-height:1.95;border-left:4px solid var(--yellow);padding-left:18px}
+.voice dl{margin-top:18px;display:grid;gap:10px;font-size:14px}
+.voice dt{font-size:12.5px;color:var(--muted);font-weight:700}
+
+/* 差し込み待ちプレースホルダ */
+.ph{border:2px dashed var(--orange);background:#FFF8F3;border-radius:16px;padding:18px 20px;font-size:13.5px;color:#A85A22;margin:16px 0}
+.ph b{display:block;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;margin-bottom:4px;color:#C9611F}
+
+/* 安心ストリップ */
+.assure-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 20px}
+.assure-card b{display:flex;align-items:center;gap:10px;font-size:15.5px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;margin-bottom:8px}
+.assure-card b i{font-style:normal;font-size:22px}
+.assure-card p{font-size:13.5px;color:var(--muted)}
+
+/* ルール箇条書き */
+.rules{display:grid;gap:12px;list-style:none}
+.rules li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 46px;position:relative;font-size:15px}
+.rules li::before{content:"";position:absolute;left:18px;top:20px;width:0;height:0;border-left:10px solid var(--blue-bright);border-top:7px solid transparent;border-bottom:7px solid transparent}
+
+/* final cta */
+.final{background:linear-gradient(150deg,var(--blue-deep),var(--blue-bright));color:#fff;text-align:center;padding:84px 0}
+.final h2{font-size:clamp(23px,3.4vw,33px);font-weight:800;line-height:1.7;margin-bottom:16px}
+.final p{opacity:.92;margin-bottom:30px}
+.final .btn{background:#fff;color:var(--orange);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.final .btn:hover{background:#fff;color:#ff8134}
+
+/* footer */
+footer{background:#0E1A33;color:#fff;padding:58px 0 34px;font-size:14px}
+footer .f-top{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.16)}
+footer .f-logo img{height:36px;background:#fff;border-radius:10px;padding:6px 10px}
+footer .f-logo p{margin-top:14px;font-size:13px;opacity:.72;line-height:1.9}
+footer .f-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+footer .f-nav h4{font-family:'M PLUS Rounded 1c',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--yellow);margin-bottom:12px}
+footer .f-nav a{display:block;padding:5px 0;opacity:.82;font-size:13.5px}
+footer .f-nav a:hover{opacity:1;color:var(--yellow)}
+footer .f-bottom{padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;opacity:.7}
+
+@media (max-width:900px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg)}
+  footer .f-top{grid-template-columns:1fr}
+  footer .f-nav{grid-template-columns:1fr 1fr}
+  .menu-toggle{display:block;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--blue-deep)}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;display:none;box-shadow:0 16px 30px rgba(0,74,173,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:60px 0 72px}
+  section{padding:60px 0}
+  .flow-item{grid-template-columns:64px 1fr;gap:14px}
+  .flow-item:not(:last-child)::before{left:31px}
+  .flow-time .clock{width:48px;height:48px;font-size:17px}
+  .person{grid-template-columns:1fr}
+  .tbl th{width:40%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- 図版・アイコン（追補） ---------- */
+.page-head{background-image:url("assets/pattern-head.svg"),linear-gradient(170deg,var(--tint),#fff);background-repeat:repeat,no-repeat;background-position:right -40px top -30px,center;background-size:240px 240px,auto}
+.card.ic{text-align:center}
+.card-ic{width:64px;height:64px;margin:0 auto 14px}
+.card.ic h3{margin-bottom:8px}
+.assure-card b .ic-s{width:30px;height:30px}
+.fig{margin:0 auto;max-width:560px}
+.fig img{width:100%;height:auto;border-radius:26px}
+.work .thumb{padding:0}
+.work .thumb img{width:100%;height:100%;object-fit:cover}
+.person .mark{background:#fff;border-color:var(--line);padding:0;overflow:hidden}
+.person .mark img{width:100%;height:100%}
+
+/* ---------- 時系列の時間表示を読みやすく（追補） ---------- */
+.flow-item{grid-template-columns:118px 1fr}
+.flow-item:not(:last-child)::before{left:58px}
+.flow-time .clock{width:52px;height:52px;border-radius:50%;font-size:19px}
+.flow-time small{display:block;font-size:13.5px;font-weight:800;color:var(--blue-deep);white-space:nowrap;letter-spacing:.01em;margin-top:2px}
+@media (max-width:900px){
+  .flow-item{grid-template-columns:96px 1fr;gap:12px}
+  .flow-item:not(:last-child)::before{left:47px}
+  .flow-time .clock{width:46px;height:46px;font-size:17px}
+  .flow-time small{font-size:12.5px}
+}
+
+/* ---------- 追補2：時間表示・フッターロゴ・地図 ---------- */
+.flow-time small{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;color:var(--blue-deep);font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:13px;line-height:1;padding:6px 10px;margin-top:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,74,173,.06)}
+.flow-item{grid-template-columns:132px 1fr}
+.flow-item:not(:last-child)::before{left:65px}
+footer .f-logo img{height:64px;padding:10px 16px;border-radius:14px}
+.map{margin-top:4px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--tint)}
+.map iframe{display:block;width:100%;height:240px;border:0}
+@media (max-width:900px){
+  .flow-item{grid-template-columns:110px 1fr}
+  .flow-item:not(:last-child)::before{left:54px}
+  .flow-time small{font-size:12px;padding:5px 8px}
+  footer .f-logo img{height:54px}
+  .map iframe{height:200px}
+}
+
+/* ---------- 追補3：時間バッジ・ロゴ・思考の根 ---------- */
+.flow-time small{position:relative;z-index:2;background:#fff;box-shadow:0 0 0 4px #fff}
+.bg-tint .flow-time small{box-shadow:0 0 0 4px var(--tint)}
+.flow-item:not(:last-child)::before{z-index:0}
+.flow-time .clock{z-index:2}
+.nav .brand img{height:30px}
+footer .f-logo img{height:44px;padding:10px 16px;border-radius:12px}
+
+/* 思考の根（スクロール連動） */
+.depth{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.depth-visual{position:sticky;top:92px}
+.depth-stage{position:relative;height:calc(100vh - 124px);max-height:660px;min-height:460px;border-radius:26px;overflow:hidden;background:#0E2656;box-shadow:0 24px 60px rgba(0,74,173,.18)}
+#depthCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.depth-flower{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.depth-cap{position:absolute;top:18px;left:0;right:0;margin:0;text-align:center;line-height:1.55;pointer-events:none}
+.depth-cap span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.depth-cap b{display:block;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:clamp(14px,1.7vw,17px);color:var(--blue-deep)}
+.depth-steps{padding:6vh 0 22vh}
+.depth-phase{margin:8vh 0 0}
+.depth-phase:first-child{margin-top:0}
+.depth-phase p{font-size:14px;color:var(--muted);margin-top:6px}
+.dstep{min-height:46vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .45s}
+.dstep.on{opacity:1}
+.dstep .no{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;color:var(--blue-bright);font-size:14px;letter-spacing:.2em}
+.dstep h3{font-family:'M PLUS Rounded 1c',sans-serif;font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--blue-deep);line-height:1.4;margin:2px 0 6px}
+.dstep>p{color:var(--muted)}
+.dstep .dvoice{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 18px;color:var(--ink);font-weight:700;font-size:15px;line-height:1.6}
+.dstep .dvoice span{flex:0 0 auto;font-size:11px;color:#fff;background:var(--orange);border-radius:999px;padding:1px 9px;font-weight:700}
+@media (max-width:840px){
+  .depth{grid-template-columns:1fr;gap:0}
+  .depth-visual{top:68px;z-index:3;padding-bottom:8px;background:var(--tint)}
+  .depth-stage{height:44vh;min-height:260px;max-height:none;border-radius:18px}
+  .depth-cap{top:12px}
+  .depth-cap span{display:none}
+  .depth-steps{padding:4vh 0 30vh}
+  .dstep{min-height:52vh}
+  .dstep .dvoice{font-size:14px}
+  .nav .brand img{height:26px}
+  footer .f-logo img{height:38px;padding:8px 14px}
+}
+
+/* ---------- 追補4：保護者の声 ---------- */
+.voice{display:flex;flex-direction:column}
+.voice h3{font-size:17px;font-weight:800;color:var(--blue-deep);line-height:1.6;margin-bottom:14px}
+.voice blockquote{flex:1;border-left:4px solid var(--orange)}
+.voice .who{margin:16px 0 0;text-align:right;color:var(--muted);font-weight:700}
+
+/* ---------- 追補5：スクロール連動の演出 ---------- */
+.scroll-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+  background:linear-gradient(90deg,var(--blue-deep),var(--blue-bright) 55%,var(--orange));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .08s linear;pointer-events:none}
+header{transition:box-shadow .25s,background .25s}
+header.is-scrolled{box-shadow:0 6px 24px rgba(0,74,173,.10);background:rgba(255,255,255,.94)}
+
+.rv{opacity:0;transform:translateY(26px);
+  transition:opacity .7s cubic-bezier(.22,.75,.28,1),transform .7s cubic-bezier(.22,.75,.28,1)}
+.rv.in{opacity:1;transform:none}
+.menu-visual img{transition:transform .2s linear;will-change:transform}
+.hero .wrap{will-change:transform,opacity}
+
+/* 数字で見るSIGNON */
+.stat{text-align:center;padding:26px 16px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.stat b{display:inline-block;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;
+  font-size:clamp(34px,5vw,46px);line-height:1;color:var(--blue-bright)}
+.stat em{font-style:normal;font-weight:800;font-size:19px;color:var(--blue-bright);margin-left:3px}
+.stat span{display:block;margin-top:10px;font-weight:700;font-size:15px}
+.stat small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .scroll-prog{display:none}
+}
+
+/* ---------- 追補6：5枚のカードは下段を中央に ---------- */
+@media (min-width:841px){
+  .grid3.center5{grid-template-columns:repeat(6,1fr)}
+  .grid3.center5>*{grid-column:span 2}
+  .grid3.center5>*:nth-child(4){grid-column:2/span 2}
+}
+
+
+/* ---------- 追補7：画像の別ファイル化・方針リンク ---------- */
+footer .f-logo img{width:auto}
+footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
+.nav .btn.small,.nav .menu-toggle{white-space:nowrap}
+@media (max-width:480px){.nav .nav-right{gap:8px}.nav .btn.small{padding-left:16px;padding-right:16px}}
+
+/* ---------- 追補8：方針ページの本文 ---------- */
+.legal h2{font-size:17px;font-weight:800;color:var(--blue-deep);margin:34px 0 10px;line-height:1.6}
+.legal h2:first-child{margin-top:0}
+.legal p{color:var(--ink);line-height:2}
+.legal ul.rules{margin:12px 0 0}
+.legal a{color:var(--blue-bright);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
 </style>
-<link rel="stylesheet" href="nav.css?v=mobile-linebreak-20260606" />
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav__inner">
-    <a class="brand" href="index.html"><img class="brand__logo" src="images/logo.svg" alt="SIGNON" /></a>
-    <div class="nav__links">
-      <a href="index.html">ホーム</a>
-      <a href="about.html">SIGNONとは</a>
-      <a href="school.html">スクールについて</a>
-      <a href="experience.html">体験について</a>
-      <a href="https://lin.ee/rTMgnyl" class="nav__cta">体験申込 →</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン"></a>
+    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
+    <div class="nav-right">
+      <a class="btn small" href="https://lin.ee/aRtq0U8">まずは体験から</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">メニュー</button>
     </div>
   </div>
-</nav>
+</header>
 
-<section class="doc" data-screen-label="03 Privacy">
-  <div class="wrap doc__inner">
-    <div>
-      <span class="eyebrow">Privacy policy</span>
-      <h1 class="h-display doc__title" style="font-size: clamp(36px, 5vw, 56px);">プライバシー<br/>ポリシー</h1>
-      <div class="doc__meta">最終更新日 / 2026.05.01</div>
-      <nav class="doc__nav" style="margin-top: 40px;">
-        <ul>
-          <li><a href="#s1">1. 個人情報の取り扱い</a></li>
-          <li><a href="#s2">2. 取得する情報</a></li>
-          <li><a href="#s3">3. 利用目的</a></li>
-          <li><a href="#s4">4. 第三者提供</a></li>
-          <li><a href="#s5">5. 開示・訂正・削除</a></li>
-          <li><a href="#s6">6. お問い合わせ</a></li>
-        </ul>
-      </nav>
-    </div>
+<div class="page-head">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> ／ 個人情報保護方針</div>
+    <span class="en">PRIVACY POLICY</span>
+    <h1>個人情報保護方針</h1>
+    <p>サイノーンは、個人情報の取り扱いにつき、以下の取り組みを実施しております。</p>
+  </div>
+</div>
+<section>
+  <div class="wrap narrow legal">
+    <h2>1．個人情報保護方針</h2>
+    <p>当スクールは、個人情報保護の仕組みを構築し、個人情報の取り扱いが適正に行われるように全従業員に個人情報保護の重要性の認識と取り組みを徹底させることにより、個人情報の保護を推進します。</p>
 
-    <article class="doc__body">
-      <h2 id="s1">1. 個人情報の取り扱いについて</h2>
-      <p>SIGNON（以下「当スクール」）は、お客様の個人情報の保護に関して、個人情報保護法その他の関連法令を遵守するとともに、本ポリシーに従い、適切な取り扱いに努めます。</p>
+    <h2>2．個人情報の取得・利用</h2>
+    <p>当スクールは、個人情報を取得する際には、その利用目的を明確にし、適法かつ公正な方法で取得するものとします。また、ご提供いただいた個人情報は目的の範囲を超えての利用はしません。</p>
 
-      <h2 id="s2">2. 取得する情報</h2>
-      <p>当スクールは、サービスの提供にあたり、以下の情報を取得することがあります。</p>
-      <ul>
-        <li>お子さまのお名前、年齢、学年</li>
-        <li>保護者さまのお名前、ご連絡先（メールアドレス、電話番号）</li>
-        <li>体験申込・お問い合わせ時にご記入いただいた情報</li>
-        <li>授業内で作成された作品およびAI活用記録</li>
-      </ul>
+    <h2>3．個人情報の第三者への提供の禁止</h2>
+    <p>当スクールは、あらかじめお客様のご承諾なく第三者に個人情報を提供することはありません。ただし、次の場合につきましては、本規定の限りではございません。</p>
+    <ul class="rules">
+      <li>法令に基づく場合</li>
+      <li>生命、身体、財産の保護のために必要がある場合</li>
+      <li>公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合</li>
+      <li>国の機関もしくは地方公共団体またはその委託を受けた者が、法令の定める事務を遂行することに対して協力する必要がある場合</li>
+    </ul>
 
-      <h2 id="s3">3. 利用目的</h2>
-      <p>取得した個人情報は、以下の目的で利用いたします。</p>
-      <ul>
-        <li>体験授業のご案内、入会手続き</li>
-        <li>授業の運営および学習サポート</li>
-        <li>お問い合わせへの対応</li>
-        <li>サービスの改善、新サービスの開発</li>
-      </ul>
+    <h2>4．個人情報に関する法令等の遵守</h2>
+    <p>当スクールは、個人情報保護法などの法令、国が定める指針、ガイドラインを遵守します。</p>
 
-      <h2 id="s4">4. 第三者提供</h2>
-      <p>当スクールは、法令で定められた場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+    <h2>5．個人情報の預託</h2>
+    <p>当スクールは、サービスを提供するために、個人情報を外部に預託する場合があります。ただし、目的の範囲を超えての利用はしません。</p>
 
-      <h2 id="s5">5. 開示・訂正・削除</h2>
-      <p>ご本人または保護者さまから、ご自身の個人情報の開示・訂正・削除のご依頼があった場合は、合理的な範囲内で速やかに対応いたします。</p>
+    <h2>6．個人情報の開示・修正・削除</h2>
+    <p>お客様ご本人が個人情報の開示・修正・削除などをご希望される場合には、ご本人であることを確認の上、対応します。</p>
 
-      <h2 id="s6">6. お問い合わせ</h2>
-      <p>個人情報の取り扱いに関するお問い合わせは、下記までご連絡ください。</p>
-      <p>
-        SIGNON（サイノーン）<br/>
-        東京都港区虎ノ門３丁目８－２６ 巴町アネックス５Ｆ<br/>
-        TEL: 03-5309-2591
-      </p>
-    </article>
+    <h2>7．個人情報の適正管理</h2>
+    <p>当スクールは、個人情報の紛失・破損・改ざん・漏洩などを防止するため、法令の規定に基づいて適正な管理を行い、安全対策に努めます。</p>
+
+    <h2>8．Cookieの利用</h2>
+    <p>当スクールは、お客様の本サイトにおける利用状況を分析し、本サイトの改善、当スクールサービスの改善、新サービスの企画検討、サービスや広告の内容をよりお客様に適したものとするためにCookieを使用いたします。なお、Cookieにかかる情報には個人情報は含まれません。</p>
+
+    <h2>9．Googleアナリティクスの利用</h2>
+    <p>本サイトでは、Google社が提供する「Googleアナリティクス」を利用しています。「Googleアナリティクス」の利用により収集される情報、利用目的等の詳細は、Google社の定める利用規約およびプライバシーポリシーをご確認ください。「Googleアナリティクス」による情報の収集を望まれない場合は、Google社の提供する「Googleアナリティクス オプトアウト アドオン」をご利用ください。</p>
+    <ul class="rules">
+      <li>Googleアナリティクス 利用規約：<a href="https://www.google.com/analytics/terms/jp.html" target="_blank" rel="noopener">https://www.google.com/analytics/terms/jp.html</a></li>
+      <li>Google プライバシーポリシー：<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">https://policies.google.com/privacy?hl=ja</a></li>
+      <li>Googleアナリティクス オプトアウト アドオン：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">https://tools.google.com/dlpage/gaoptout?hl=ja</a></li>
+    </ul>
+
+    <h2>10．IPアドレス、端末情報等の取得</h2>
+    <p>当スクールは、お客様の本サイト利用時に、IPアドレス、端末情報（ブラウザの種類、ブラウザの言語など）、端末情報（端末識別ID、ハードウェアモデル、オペレーティングシステムのバージョンなど）を取得する場合があります。これらの情報は、サービス提供改善のため、不正利用、不正アクセス等の防止のために利用します。</p>
+
+    <h2>11．外部送信ポリシー</h2>
+    <p>当スクールは、お客様の当スクールサイト・アプリへのアクセス経路や行動情報を収集、分析し、サイト・アプリの改善に役立てるため、以下の第三者が提供するサービスを利用しており、当該第三者にお客様のパーソナルデータを送信しています。</p>
+    <table class="tbl" style="margin-top:14px">
+      <tr><th>送信先（サービス名）</th><td><b>送信される情報／利用目的</b></td></tr>
+      <tr><th>Google LLC<br>（Googleアナリティクス）</th><td>閲覧ページ、IPアドレス、端末情報など／アクセス分析</td></tr>
+      <tr><th>Google LLC<br>（Google Fonts）</th><td>IPアドレス、ブラウザ情報など／文字の表示</td></tr>
+      <tr><th>Google LLC<br>（Googleマップ）</th><td>IPアドレス、端末情報、閲覧ページなど／教室の地図の表示</td></tr>
+      <tr><th>Cloudflare, Inc.<br>（cdnjs）</th><td>IPアドレス、ブラウザ情報など／3D表示に使う部品の読み込み</td></tr>
+      <tr><th>LINEヤフー株式会社<br>（LINE）</th><td>IPアドレス、ブラウザ情報など／友だち追加ボタンの画像の表示</td></tr>
+    </table>
+
+    <h2>お問い合わせ窓口</h2>
+    <p>サイノーン運営事務局<br>
+    東京都渋谷区代々木4-33-10 トーシンビルB2<br>
+    電話：03-5309-2591</p>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__top">
-      <div>
-        <div class="footer__brand"><img class="brand__logo" src="images/logo.svg" alt="SIGNON" /></div>
-        <p class="footer__tag">小学生のためのAIスクール。<br/>"考える力・伝える力"を、AIとともに育てます。</p>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-logo">
+        <img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン">
+        <p>小学生のためのAI教室<br>Studio for Thinking<br>答えではなく、問いを。</p>
       </div>
-      <div class="footer__col">
-        <h4>Sitemap</h4>
-        <ul>
-          <li><a href="index.html">HOME</a></li>
-          <li><a href="about.html">SIGNONとは</a></li>
-          <li><a href="school.html">スクールについて</a></li>
-          <li><a href="experience.html">体験について</a></li>
-          <li><a href="https://lin.ee/rTMgnyl">体験申込</a></li>
-          <li><a href="privacy.html">プライバシーポリシー</a></li>
-        </ul>
-      </div>
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <p class="footer__address">
-          東京都港区虎ノ門３丁目<br/>
-          ８－２６巴町アネックス５Ｆ<br/><br/>
-          03-5309-2591
-        </p>
-      </div>
+      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
     </div>
-    <div class="footer__bottom">
-      <span>© 2026 SIGNON Inc.</span>
-      <span>An AI school for primary kids — Tokyo</span>
+    <div class="f-bottom">
+      <span>東京都渋谷区代々木4-33-10 トーシンビルB2</span>
+      <span>お問い合わせ：03-5309-2591</span>
+      <span><a href="privacy.html">個人情報保護方針</a></span>
+      <span>&copy; SIGNON</span>
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),n=document.getElementById('navlinks');
+  if(!t||!n)return;
+  t.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    t.setAttribute('aria-expanded',open?'true':'false');
+  });
+})();
+</script>
 
-<script src="shared.js?v=mobile-linebreak-20260606"></script>
+<script>
+/* スクロール連動の演出（進捗バー・ヘッダー・出現アニメ・数字カウント・視差） */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  var header = document.querySelector('header');
+
+  /* --- 画面上部のスクロール進捗バー --- */
+  var bar = document.createElement('div');
+  bar.className = 'scroll-prog';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  /* --- 視差の対象を集める --- */
+  var hero = document.querySelector('.hero .wrap');
+  var parallax = [].slice.call(document.querySelectorAll('.menu-visual img'));
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = doc.scrollTop || document.body.scrollTop;
+      var max = doc.scrollHeight - doc.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+      if (header) header.classList.toggle('is-scrolled', y > 8);
+
+      if (!reduce) {
+        if (hero && y < window.innerHeight) {
+          hero.style.transform = 'translateY(' + y * 0.12 + 'px)';
+          hero.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.85));
+        }
+        var vh = window.innerHeight;
+        for (var i = 0; i < parallax.length; i++) {
+          var el = parallax[i];
+          var r = el.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) continue;
+          var p = (r.top + r.height / 2 - vh / 2) / vh; // -1〜1
+          el.style.transform = 'translate3d(0,' + (p * -14).toFixed(2) + 'px,0) scale(1.08)';
+        }
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  /* --- 数字のカウントアップ --- */
+  function countUp(el) {
+    var goal = parseFloat(el.getAttribute('data-count'));
+    if (reduce) { el.textContent = goal; return; }
+    var start = null, dur = 1100;
+    function step(t) {
+      if (start === null) start = t;
+      var k = Math.min(1, (t - start) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(goal * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+
+  /* --- スクロールに合わせた出現 --- */
+  var SEL = '.sec-head,.card,.menu-card,.assure-card,.stat,.voice,.flow-item,' +
+            '.skill-card,.anchor,.tbl,.ph,.lead-copy,.cta-box,.school,details';
+  var targets = [].slice.call(document.querySelectorAll(SEL));
+  if (!reduce) {
+    targets.forEach(function (el) { el.classList.add('rv'); });
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      if (el.hasAttribute('data-count')) { countUp(el); return; }
+      // 同じ親の中での順番に応じて、少しずつ遅らせて出す
+      var sibs = [].slice.call(el.parentNode.children).filter(function (c) {
+        return c.classList && c.classList.contains('rv');
+      });
+      var idx = Math.min(sibs.indexOf(el), 5);
+      el.style.transitionDelay = (idx > 0 ? idx * 90 : 0) + 'ms';
+      el.classList.add('in');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  targets.forEach(function (el) { io.observe(el); });
+  [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) { io.observe(el); });
+})();
+
+</script>
 </body>
 </html>
