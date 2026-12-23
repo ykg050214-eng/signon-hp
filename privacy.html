@@ -424,14 +424,21 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 
 /* メニュー項目が増えたぶんの調整 */
 .nav .brand{flex-shrink:0}
-@media (min-width:901px) and (max-width:1000px){.nav-links{gap:15px;font-size:13.5px}}
+/* メニューの言葉を長くしたぶん、狭めの画面では折りたたむ */
+@media (max-width:1100px){
+  .menu-toggle{display:block;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--blue-deep)}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;display:none;box-shadow:0 16px 30px rgba(0,74,173,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+}
+@media (min-width:1101px){.nav{gap:14px}.nav-links{gap:16px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン"></a>
-    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="trial.html">無料体験</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
+    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">先生のこと</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="trial.html">無料体験</a><a href="parents.html">保護者の方へ</a><a href="faq.html">よくある質問</a></nav>
     <div class="nav-right">
       <a class="btn small" href="https://lin.ee/aRtq0U8">無料体験を予約</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">メニュー</button>
@@ -515,7 +522,7 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
         <img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン">
         <p>小学生のためのAI教室<br>Studio for Thinking<br>答えではなく、問いを。</p>
       </div>
-      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
+      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">先生のこと</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
     </div>
     <div class="f-bottom">
       <span>東京都渋谷区代々木4-33-10 トーシンビルB2</span>

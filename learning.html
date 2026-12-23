@@ -417,14 +417,21 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 
 /* メニュー項目が増えたぶんの調整 */
 .nav .brand{flex-shrink:0}
-@media (min-width:901px) and (max-width:1000px){.nav-links{gap:15px;font-size:13.5px}}
+/* メニューの言葉を長くしたぶん、狭めの画面では折りたたむ */
+@media (max-width:1100px){
+  .menu-toggle{display:block;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--blue-deep)}
+  .nav-links{position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px;display:none;box-shadow:0 16px 30px rgba(0,74,173,.08)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+}
+@media (min-width:1101px){.nav{gap:14px}.nav-links{gap:16px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン"></a>
-    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html" aria-current="page">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="trial.html">無料体験</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
+    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html" aria-current="page">学び方</a><a href="course.html">コース</a><a href="teaching.html">先生のこと</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="trial.html">無料体験</a><a href="parents.html">保護者の方へ</a><a href="faq.html">よくある質問</a></nav>
     <div class="nav-right">
       <a class="btn small" href="https://lin.ee/aRtq0U8">無料体験を予約</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">メニュー</button>
@@ -537,7 +544,7 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
         <img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン">
         <p>小学生のためのAI教室<br>Studio for Thinking<br>答えではなく、問いを。</p>
       </div>
-      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
+      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">先生のこと</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
     </div>
     <div class="f-bottom">
       <span>東京都渋谷区代々木4-33-10 トーシンビルB2</span>
@@ -810,8 +817,8 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NAMES=['描く','試す','気づく','深める','磨く','育つ'];
   const FONT="'M PLUS Rounded 1c','Noto Sans JP',sans-serif";
-  const GROUND=0.42;                       // 地面の位置（高さに対する割合）
-  let W=0,H=0,DPR=1,gy=0,bottom=0,segs=[],nodes=[],rootsImg=null,parts=[];
+  const GROUND=0.46;                       // 地面の位置（高さに対する割合）
+  let W=0,H=0,DPR=1,gy=0,bottom=0,air=0,segs=[],nodes=[],rootsImg=null,parts=[];
   const cx0=()=>segs.length?segs[0].x1:W/2;
   let target=0.02,prog=0.02,active=0,visible=false,last=0;
 
@@ -821,7 +828,8 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
   function build(){
     const r=rng(12);
     segs=[];nodes=[];
-    gy=H*(W<420?0.46:GROUND); bottom=H-26;
+    gy=H*(H<420?0.54:GROUND); bottom=H-26;
+    const cap=stage.querySelector('.depth-cap'); air=gy-(cap?cap.offsetTop+cap.offsetHeight:40)-4;   // 花と茎に使える高さ
     const xmin=W<420?48:70, xmax=W-22, cx=xmin+(xmax-xmin)*0.5;
     const stepLen=Math.max(5,Math.min(W,H)*0.016);
     function grow(x,y,ang,len,w,ord){
@@ -931,14 +939,14 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
     }
 
     // 地上の草花は3D側（__depthFlower）で描画する
-    const fr=Math.min(gy*(W<420?0.26:0.3),W*(W<420?0.088:0.095));
+    const fr=Math.min(air/3.9,W*0.095);     // 花の半径。茎が花の2倍以上の長さになる大きさにする
     if(window.__depthFlower){
-      window.__depthFlower.layout(W,H,gy,cx0(),fr);
+      window.__depthFlower.layout(W,H,gy,cx0(),fr,air);
       window.__depthFlower.update(prog,sec,reduced);
     }else{
       // 3Dが使えない環境向けの簡易表示
       const cx=cx0(), sm2=v=>v<=0?0:v>=1?1:v*v*(3-2*v), bl=sm2((prog-0.7)/0.3);
-      const sh=Math.min(fr*0.8+fr*1.5*sm2(prog/0.75),Math.max(fr*0.5,gy-fr*1.35-(W<420?44:64)));
+      const sh=fr*0.5+(air-fr*2)*sm2((prog-0.06)/0.6);
       ctx.strokeStyle='#2F5FD0'; ctx.lineWidth=Math.max(2,fr*0.13); ctx.lineCap='round';
       ctx.beginPath(); ctx.moveTo(cx,gy+4); ctx.quadraticCurveTo(cx+fr*0.12,gy-sh*0.55,cx,gy-sh); ctx.stroke();
       const r=fr*(0.35+0.65*bl);
@@ -994,7 +1002,8 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
     if(!visible)return;
     if(!resize())return;
     const dt=last?Math.min(0.1,(now-last)/1000):0.016; last=now;
-    prog+=(target-prog)*(reduced?1:1-Math.exp(-dt*5));
+    if(reduced)prog=target;
+    else{const d=(target-prog)*(1-Math.exp(-dt*4)), m=dt*0.3; prog+=Math.max(-m*2,Math.min(m,d))}
     draw(now/1000);
   }
 
@@ -1100,7 +1109,7 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 
   // ---- 花（がく＋二重の花びら＋しべ）
   const flower=new THREE.Group(); plant.add(flower);
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:HALO,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:HALO,transparent:true,depthWrite:false,opacity:0}));
   halo.scale.set(4,4,1); flower.add(halo);
   const sepals=[];
   for(let i=0;i<5;i++){
@@ -1144,9 +1153,9 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
   const trueLeaves=[0,1,2,3].map(()=>{const m=new THREE.Mesh(LEAF,LEAF_MAT); plant.add(m); return m});
 
   let stemMesh=null, curve=null;
-  let W=0,H=0,cx=0,gy=0,R=1,lastSh=-1;
+  let W=0,H=0,cx=0,gy=0,R=1,air=0,lastSh=-1;
 
-  function layout(w,h,groundY,anchorX,flowerR){
+  function layout(w,h,groundY,anchorX,flowerR,airH){
     if(w!==W||h!==H){
       W=w;H=h; renderer.setSize(W,H,false);
       camera.aspect=W/H;
@@ -1154,16 +1163,16 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
       camera.lookAt(0,0,0); camera.updateProjectionMatrix();
       lastSh=-1;
     }
-    cx=anchorX-W/2; gy=H/2-groundY; R=flowerR;
+    cx=anchorX-W/2; gy=H/2-groundY; R=flowerR; air=airH;
   }
 
   function buildStem(sh){
     if(stemMesh){plant.remove(stemMesh); stemMesh.geometry.dispose()}
-    const V=(x,y,z)=>new THREE.Vector3(cx+x,gy+y,z);
+    const V=(x,y,z)=>new THREE.Vector3(cx+x,gy+y,z); const b=Math.min(1,sh/(R*2));   // 短い芽のうちは、まっすぐに
     curve=new THREE.CatmullRomCurve3([
-      V(0,-R*0.2,0), V(R*0.10,sh*0.32,R*0.05), V(-R*0.05,sh*0.66,0), V(0,sh-R*0.34,-R*0.30)
+      V(0,-R*0.2,0), V(R*0.16*b,sh*0.32,R*0.05*b), V(-R*0.10*b,sh*0.68,0), V(0,sh,-R*0.12*b)
     ]);
-    stemMesh=new THREE.Mesh(new THREE.TubeGeometry(curve,26,R*0.07,10,false),STEM_MAT);
+    stemMesh=new THREE.Mesh(new THREE.TubeGeometry(curve,40,R*0.085,12,false),STEM_MAT);
     plant.add(stemMesh);
   }
 
@@ -1171,12 +1180,12 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
     // 成長の段階
     const sprout=rangeOf(prog,0.02,0.16);          // 芽が出る
     const cot   =rangeOf(prog,0.03,0.22);          // 双葉が開く
-    const grow  =rangeOf(prog,0.10,0.72);          // 茎が伸びる
-    const budding=rangeOf(prog,0.44,0.70);         // 蕾ができる
-    const bloom =rangeOf(prog,0.70,1.00);          // 花が開く
+    const grow  =rangeOf(prog,0.08,0.68);          // 茎が伸びる
+    const budding=rangeOf(prog,0.40,0.68);         // 蕾ができる
+    const bloom =rangeOf(prog,0.64,0.96);          // 花が開く
 
-    const headroom=(H/2-gy)-R*1.35-(W<420?44:64);
-    const sh=Math.max(R*0.42, Math.min(R*0.42+(headroom-R*0.42)*grow, headroom));
+    const full=air-R*1.55;                          // 満開のときの茎の長さ
+    const sh=R*0.42+(full-R*0.42)*grow;
     if(Math.abs(sh-lastSh)>0.5){buildStem(sh); lastSh=sh}
     stemMesh.visible=sprout>0.02;
 
@@ -1185,15 +1194,15 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 
     // 双葉：芽と一緒に開き、育つほど下へ傾く
     const wither=rangeOf(prog,0.52,0.88);             // 双葉は役目を終えて小さくなる
-    const cs=R*(0.55+0.35*cot)*cot*(1-0.45*wither);
+    const cs=R*(0.42+0.26*cot)*cot*(1-0.45*wither);
     COT_MAT.opacity=1-0.55*wither;
     cotyl.forEach((m,i)=>{
       m.visible=cot>0.02;
       const dir=i?1:-1, droop=-0.35-0.55*grow;
-      const p=curve.getPointAt(Math.min(0.20,0.10+0.10*grow));
+      const p=curve.getPointAt(0.72-0.50*grow);
       m.position.set(p.x+dir*R*0.05,p.y,p.z+ (i?-1:1)*R*0.05);
       m.scale.setScalar(cs);
-      m.rotation.set(droop,dir*1.15,dir*1.32);
+      m.rotation.set(droop,dir*0.55,-dir*(0.72+0.38*grow));
     });
     // 本葉：茎の途中から順に開く
     trueLeaves.forEach((m,i)=>{
