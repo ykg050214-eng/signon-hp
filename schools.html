@@ -30,7 +30,7 @@
 <meta property="og:url" content="https://signon.yu-know.com/schools.html">
 <meta property="og:locale" content="ja_JP">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "SIGNON（サイノーン）", "url": "https://signon.yu-know.com/schools.html", "description": "小学生のためのAI教室。都内4校で開講（各回10名までの少人数制）。", "location": [{"@type": "Place", "name": "SIGNON 田町校（ふれあい貸し会議室 田町No49）", "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週火曜日 16:20〜17:20 ／ 17:30〜18:30／田町駅 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 高田馬場校（ニュー竹宝ビル）", "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週水曜日 16:50〜17:50 ／ 18:10〜19:10／高田馬場駅 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 品川校（品川センタービルディング）", "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週木曜日 16:20〜17:20 ／ 17:30〜18:30／品川駅高輪口 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 東陽町校（コータス木場）", "address": {"@type": "PostalAddress", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週金曜日 1〜3年生 16:20〜17:20 ／ 3〜6年生 17:30〜18:30／木場駅 徒歩3分（TimePort木場）"}]}
+{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "SIGNON（サイノーン）", "url": "https://signon.yu-know.com/schools.html", "description": "小学生のためのAI教室。都内4校で開講（各回10名までの少人数制）。", "location": [{"@type": "Place", "name": "SIGNON 田町校（ふれあい貸し会議室 田町No49）", "address": {"@type": "PostalAddress", "addressLocality": "港区", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週火曜日 16:20〜17:20 ／ 17:30〜18:30／田町駅 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 高田馬場校（ニュー竹宝ビル）", "address": {"@type": "PostalAddress", "addressLocality": "新宿区", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週水曜日 16:50〜17:50 ／ 18:10〜19:10／高田馬場駅 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 品川校（品川センタービルディング）", "address": {"@type": "PostalAddress", "addressLocality": "港区", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週木曜日 16:20〜17:20 ／ 17:30〜18:30／品川駅高輪口 徒歩3分圏"}, {"@type": "Place", "name": "SIGNON 東陽町校（コータス木場）", "address": {"@type": "PostalAddress", "addressLocality": "江東区", "addressRegion": "東京都", "addressCountry": "JP"}, "description": "毎週金曜日 1〜3年生 16:20〜17:20 ／ 3〜6年生 17:30〜18:30／木場駅 徒歩3分（TimePort木場）"}]}
 </script>
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon.png">
 <meta property="og:type" content="website">
@@ -417,15 +417,19 @@ footer .f-logo img{width:auto}
 footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 .nav .btn.small,.nav .menu-toggle{white-space:nowrap}
 @media (max-width:480px){.nav .nav-right{gap:8px}.nav .btn.small{padding-left:16px;padding-right:16px}}
+
+/* メニュー項目が増えたぶんの調整 */
+.nav .brand{flex-shrink:0}
+@media (min-width:901px) and (max-width:1000px){.nav-links{gap:15px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン"></a>
-    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html" aria-current="page">教室</a><a href="price.html">料金</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
+    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html" aria-current="page">教室</a><a href="price.html">料金</a><a href="trial.html">無料体験</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
     <div class="nav-right">
-      <a class="btn small" href="https://lin.ee/aRtq0U8">まずは体験から</a>
+      <a class="btn small" href="https://lin.ee/aRtq0U8">無料体験を予約</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">メニュー</button>
     </div>
   </div>
@@ -446,54 +450,62 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
     <span class="day">毎週火曜日</span>
     <div><span class="en">TAMACHI CLASS</span><h3>田町校</h3></div>
     <dl>
+      <dt>エリア</dt><dd>東京都港区</dd>
       <dt>会場</dt><dd>ふれあい貸し会議室 田町No49</dd>
       <dt>アクセス</dt><dd>田町駅 徒歩3分圏</dd>
       <dt>時間</dt><dd>16:20〜17:20 ／ 17:30〜18:30</dd>
       <dt>定員</dt><dd>各回10名まで</dd>
     </dl>
     <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1565568042424!2d139.74648207647394!3d35.64851424833888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b9f4c1fcf59%3A0x6fea35a7620275c9!2z44G144KM44GC44GE6LK444GX5Lya6K2w5a6k55Sw55S6Tm80OQ!5e0!3m2!1sja!2sjp!4v1789026268621!5m2!1sja!2sjp" title="田町校の地図" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn small" style="align-self:center" href="https://lin.ee/aRtq0U8">田町校の無料体験を予約する</a>
   </div>
   <div class="school">
     <span class="day">毎週水曜日</span>
     <div><span class="en">TAKADANOBABA CLASS</span><h3>高田馬場校</h3></div>
     <dl>
+      <dt>エリア</dt><dd>東京都新宿区</dd>
       <dt>会場</dt><dd>ニュー竹宝ビル</dd>
       <dt>アクセス</dt><dd>高田馬場駅 徒歩3分圏</dd>
       <dt>時間</dt><dd>16:50〜17:50 ／ 18:10〜19:10</dd>
       <dt>定員</dt><dd>各回10名まで</dd>
     </dl>
     <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6479.566174027618!2d139.70142102651397!3d35.706955117850356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d2627900d69%3A0xc3169e2c27ad436c!2z44OL44Ol44O856u55a6d44OT44Or!5e0!3m2!1sja!2sjp!4v1789026230444!5m2!1sja!2sjp" title="高田馬場校の地図" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn small" style="align-self:center" href="https://lin.ee/aRtq0U8">高田馬場校の無料体験を予約する</a>
   </div>
   <div class="school">
     <span class="day">毎週木曜日</span>
     <div><span class="en">SHINAGAWA CLASS</span><h3>品川校</h3></div>
     <dl>
+      <dt>エリア</dt><dd>東京都港区</dd>
       <dt>会場</dt><dd>品川センタービルディング</dd>
       <dt>アクセス</dt><dd>品川駅高輪口 徒歩3分圏</dd>
       <dt>時間</dt><dd>16:20〜17:20 ／ 17:30〜18:30</dd>
       <dt>定員</dt><dd>各回10名まで</dd>
     </dl>
     <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d405.3599042902949!2d139.7371648375606!3d35.63070357778516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188a572b27f6e3%3A0xce8099fc7bebc886!2z44CSMTA4LTAwNzQg5p2x5Lqs6YO95riv5Yy66auY6Lyq77yT5LiB55uu77yS77yTIOWTgeW3neOCu-ODs-OCv-ODvOODk-ODq-ODh-OCo-ODs-OCsA!5e0!3m2!1sja!2sjp!4v1789026304425!5m2!1sja!2sjp" title="品川校の地図" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn small" style="align-self:center" href="https://lin.ee/aRtq0U8">品川校の無料体験を予約する</a>
   </div>
   <div class="school">
     <span class="day">毎週金曜日</span>
     <div><span class="en">TOYOCHO CLASS</span><h3>東陽町校</h3></div>
     <dl>
+      <dt>エリア</dt><dd>東京都江東区</dd>
       <dt>会場</dt><dd>コータス木場</dd>
       <dt>アクセス</dt><dd>木場駅 徒歩3分（TimePort木場）</dd>
       <dt>時間</dt><dd>1〜3年生 16:20〜17:20 ／ 3〜6年生 17:30〜18:30</dd>
       <dt>定員</dt><dd>各回10名まで</dd>
     </dl>
     <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d202.58262237310288!2d139.80690145248164!3d35.66907366310346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188906eb17a38d%3A0x6435382eaa220b47!2z44CSMTM1LTAwNDIg5p2x5Lqs6YO95rGf5p2x5Yy65pyo5aC077yV5LiB55uu77yT4oiS77yUIOOCs-ODvOOCv-OCueacqOWgtA!5e0!3m2!1sja!2sjp!4v1789026352948!5m2!1sja!2sjp" title="東陽町校の地図" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="btn small" style="align-self:center" href="https://lin.ee/aRtq0U8">東陽町校の無料体験を予約する</a>
   </div></div>
     <p style="color:var(--muted);font-size:14px;margin-top:26px">※開講日程や空席状況は、LINEからお問い合わせください。</p>
   </div>
 </section>
 <section class="final">
   <div class="wrap">
-    <h2>まずは60分、体験してみませんか？</h2>
+    <h2>まずは60分、無料で体験してみませんか？</h2>
     <p>完成品をつくる場ではなく、お子さまの考える様子を保護者の方に見ていただく時間です。</p>
-    <a class="btn big" href="https://lin.ee/aRtq0U8">まずは体験から<span class="sub">LINEから1分で予約完了・リッチメニューから申し込めます</span></a>
+    <a class="btn big" href="https://lin.ee/aRtq0U8">無料体験を予約する<span class="sub">LINEから1分で予約完了・リッチメニューから申し込めます</span></a>
   </div>
 </section>
 
@@ -504,7 +516,7 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
         <img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン">
         <p>小学生のためのAI教室<br>Studio for Thinking<br>答えではなく、問いを。</p>
       </div>
-      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
+      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
     </div>
     <div class="f-bottom">
       <span>東京都渋谷区代々木4-33-10 トーシンビルB2</span>

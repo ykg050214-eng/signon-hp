@@ -1086,6 +1086,13 @@
 <style>
   /* スマホの申込ボタンを1行で読みやすく */
   @media (max-width: 760px) { html body .nav .nav__links a.nav__cta { white-space: nowrap !important; width: auto !important; min-width: max-content !important; max-width: none !important; padding: 0 16px !important; flex: 0 0 auto !important; } }
+
+  /* 5つの未来スキル：下段を中央に */
+  @media (min-width: 901px) {
+    .xp2-powers__grid--5 { grid-template-columns: repeat(6, 1fr); }
+    .xp2-powers__grid--5 > * { grid-column: span 2; }
+    .xp2-powers__grid--5 > *:nth-child(4) { grid-column: 2 / span 2; }
+  }
 </style>
 </head>
 <body>
@@ -1282,33 +1289,39 @@
 <section class="xp2-powers">
   <div class="wrap">
     <div class="xp2-powers__head reveal">
-      <span class="eyebrow">3 powers</span>
-      <h2 class="h-section">SIGNONの体験で<br/>育つ3つの力</h2>
+      <span class="eyebrow">Future skills</span>
+      <h2 class="h-section">SIGNONで育てる<br/>5つの未来スキル</h2>
     </div>
-    <div class="xp2-powers__grid">
+    <div class="xp2-powers__grid xp2-powers__grid--5">
       <article class="xp2-power reveal">
         <span class="xp2-power__no">01</span>
-        <div class="xp2-power__icon">
-          <svg class="sig-icon" aria-hidden="true"><use href="images/icons.svg#icon-thinking"></use></svg>
-        </div>
-        <h3 class="xp2-power__name">考える力</h3>
-        <p class="xp2-power__desc">AIの応えを鵜呑みにせず、「なぜ？」「本当に？」と問い直す習慣。情報を批判的に受け取り、自分の頭で結論を出す力が育ちます。</p>
+        <div class="xp2-power__icon"><img src="assets/icon-skill-express.svg" width="40" height="40" alt=""></div>
+        <h3 class="xp2-power__name">表現力</h3>
+        <p class="xp2-power__desc">頭の中のイメージを、相手（人にもAIにも）に伝わる言葉にする力。</p>
       </article>
       <article class="xp2-power reveal">
         <span class="xp2-power__no">02</span>
-        <div class="xp2-power__icon">
-          <svg class="sig-icon" aria-hidden="true"><use href="images/icons.svg#icon-create"></use></svg>
-        </div>
-        <h3 class="xp2-power__name">想像力・創造力</h3>
-        <p class="xp2-power__desc">AIとの対話で広がる可能性の中から、自分なりの"組み合わせ"を見つける。0から1ではなく、AIと一緒に1を100にする創造性を磨きます。</p>
+        <div class="xp2-power__icon"><img src="assets/icon-skill-inquiry.svg" width="40" height="40" alt=""></div>
+        <h3 class="xp2-power__name">探究力</h3>
+        <p class="xp2-power__desc">うまくいかない理由を自分で追いかけ、確かめる力。</p>
       </article>
       <article class="xp2-power reveal">
         <span class="xp2-power__no">03</span>
-        <div class="xp2-power__icon">
-          <svg class="sig-icon" aria-hidden="true"><use href="images/icons.svg#icon-refresh"></use></svg>
-        </div>
-        <h3 class="xp2-power__name">試行錯誤する力</h3>
-        <p class="xp2-power__desc">うまくいかなくても諦めない。プロンプトを変え、視点を変え、何度でもトライする。失敗を"次のヒント"に変える粘り強さが身につきます。</p>
+        <div class="xp2-power__icon"><img src="assets/icon-skill-collab.svg" width="40" height="40" alt=""></div>
+        <h3 class="xp2-power__name">協働力</h3>
+        <p class="xp2-power__desc">グループワークで意見を出し合い、他の人の考えを取り入れる力。</p>
+      </article>
+      <article class="xp2-power reveal">
+        <span class="xp2-power__no">04</span>
+        <div class="xp2-power__icon"><img src="assets/icon-skill-ethics.svg" width="40" height="40" alt=""></div>
+        <h3 class="xp2-power__name">倫理的思考力</h3>
+        <p class="xp2-power__desc">AIの答えを鵜呑みにせず、使い方の良し悪しを自分で判断する力。</p>
+      </article>
+      <article class="xp2-power reveal">
+        <span class="xp2-power__no">05</span>
+        <div class="xp2-power__icon"><img src="assets/icon-skill-create.svg" width="40" height="40" alt=""></div>
+        <h3 class="xp2-power__name">創造力</h3>
+        <p class="xp2-power__desc">誰かの真似ではない、自分なりの答えをつくり出す力。</p>
       </article>
     </div>
   </div>
@@ -1360,7 +1373,7 @@
         <div class="xp2-why__center__lbl">YEARS OLD</div>
       </div>
     </div>
-    <div class="xp2-why__pill xp2-why__pill--1">脳がやわらかい</div>
+    <div class="xp2-why__pill xp2-why__pill--1">失敗を面白がれる</div>
     <div class="xp2-why__pill xp2-why__pill--2">好奇心 MAX</div>
     <div class="xp2-why__pill xp2-why__pill--3">感性が豊か</div>
     <div class="xp2-why__pill xp2-why__pill--4">習慣が身につく</div>
@@ -1368,7 +1381,7 @@
   <div class="reveal">
     <span class="xp2-why__pre">Why now?</span>
     <h2 class="xp2-why__title">なぜ、<em>小学生の今</em>なのか。</h2>
-    <p class="xp2-why__body">脳と感性が最もやわらかい小学生の時期に、AIと「考える対話」を重ねることで、<strong>"AIを道具として使いこなす感覚"</strong>と、<strong>"自分の頭で考え抜く習慣"</strong>を同時に育てることができます。<br/><br/>これは、AIネイティブ世代として未来を生きるすべての子どもにとって、最も価値のある"基礎体験"になります。</p>
+    <p class="xp2-why__body">小学生の時期は、うまくいかないことを面白がれる時期です。この時期にAIと「考える対話」を重ねながら、<strong>"AIを道具として使う感覚"</strong>と、<strong>"自分の頭で考え抜く習慣"</strong>を一緒に育てていきます。<br/><br/>使い方の技術より先に、AIとの向き合い方を身につけてほしいと考えています。</p>
   </div>
 </section>
 

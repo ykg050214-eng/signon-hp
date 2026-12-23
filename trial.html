@@ -417,15 +417,25 @@ footer .f-logo img{width:auto}
 footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 .nav .btn.small,.nav .menu-toggle{white-space:nowrap}
 @media (max-width:480px){.nav .nav-right{gap:8px}.nav .btn.small{padding-left:16px;padding-right:16px}}
+
+/* ---------- 体験ページ：作品紹介を小さく ---------- */
+.trial-menu .menu-body{padding:16px 18px 18px}
+.trial-menu .menu-body h3{font-size:17px;margin:0 0 4px}
+.trial-menu .menu-body>p{font-size:13.5px;line-height:1.7}
+@media (max-width:900px){.grid4.trial-menu{grid-template-columns:1fr 1fr;gap:12px}.trial-menu .menu-body{padding:12px 14px 14px}}
+
+/* メニュー項目が増えたぶんの調整 */
+.nav .brand{flex-shrink:0}
+@media (min-width:901px) and (max-width:1000px){.nav-links{gap:15px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン"></a>
-    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
+    <nav class="nav-links" id="navlinks"><a href="about.html">SIGNONとは</a><a href="learning.html">学び方</a><a href="course.html">コース</a><a href="teaching.html">指導体制</a><a href="schools.html">教室</a><a href="price.html">料金</a><a href="trial.html" aria-current="page">無料体験</a><a href="parents.html">保護者へ</a><a href="faq.html">質問</a></nav>
     <div class="nav-right">
-      <a class="btn small" href="https://lin.ee/aRtq0U8">まずは体験から</a>
+      <a class="btn small" href="https://lin.ee/aRtq0U8">無料体験を予約</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">メニュー</button>
     </div>
   </div>
@@ -435,13 +445,39 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
   <div class="wrap">
     <div class="breadcrumb"><a href="index.html">ホーム</a> ／ 体験レッスン</div>
     <span class="en">TRIAL</span>
-    <h1>体験レッスンについて</h1>
-    <p>60分。完成品をつくる場ではなく、お子さまが考える様子をご覧いただく時間です。</p>
+    <h1>無料体験レッスン</h1>
+    <p>小学1〜6年生のための、60分の体験です。お子さまがAIと一緒に考え、試し直す様子をご覧いただけます。</p>
   </div>
 </div>
+<section class="tight">
+  <div class="wrap narrow">
+    <table class="tbl">
+      <tr><th>参加費</th><td><span class="price">無料</span><br><small style="color:var(--muted)">平日クラス体験・土曜スペシャル体験とも</small></td></tr>
+      <tr><th>所要時間</th><td>60分</td></tr>
+      <tr><th>対象</th><td>小学1〜6年生（パソコン経験は不要です）</td></tr>
+      <tr><th>持ち物</th><td>不要（パソコンは教室でご用意します）</td></tr>
+      <tr><th>入会のご判断</th><td>当日に決める必要はありません。無理な勧誘はいたしません</td></tr>
+      <tr><th>教室・日程</th><td><a href="schools.html" style="color:var(--blue-deep);text-decoration:underline">田町・高田馬場・品川・東陽町</a><br><small style="color:var(--muted)">日程と空席状況は、LINEでご確認ください</small></td></tr>
+    </table>
+    <p style="text-align:center;margin-top:30px"><a class="btn big" href="https://lin.ee/aRtq0U8">無料体験を予約する<span class="sub">LINEから1分で予約完了・リッチメニューから申し込めます</span></a></p>
+  </div>
+</section>
+
+<section class="tight bg-tint">
+  <div class="wrap">
+    <div class="sec-head"><h2>体験でつくるもの</h2><p>4つの中から、お子さまの興味に合わせて1つ選びます。</p></div>
+    <div class="grid4 trial-menu">
+      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-art.jpg" width="960" height="503" alt="AIと一緒につくったイラスト作品の例" loading="lazy"></div><div class="menu-body"><h3>デジタルアート</h3><p>イメージを言葉にして、絵にします。</p></div></div>
+      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-video.jpg" width="960" height="503" alt="AIで生成した素材を動画に組み立てている画面" loading="lazy"></div><div class="menu-body"><h3>動画生成</h3><p>流れを考えて、短い動画にします。</p></div></div>
+      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-3d.jpg" width="960" height="503" alt="3Dでつくったキャラクターの制作画面" loading="lazy"></div><div class="menu-body"><h3>3Dアート</h3><p>立体の形を、言葉で伝えてつくります。</p></div></div>
+      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-game.jpg" width="960" height="503" alt="自分で設計したゲーム画面の例" loading="lazy"></div><div class="menu-body"><h3>ゲーム作成</h3><p>ルールを決めて、遊べる形にします。</p></div></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
-    <p class="lead-copy">体験会は「作品を持ち帰る場」ではありません。</p>
+    <p class="lead-copy">見ていただきたいのは、考えている時間です。</p>
     <p>60分のあいだに、お子さまは必ず一度はうまくいかない場面に出会います。そこでどう考え直すのか、どんな表情をするのか。保護者の方に見ていただきたいのは、その部分です。</p>
 
     <h3 class="blk">当日の流れ</h3>
@@ -456,53 +492,20 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
 
     <h3 class="blk">チャレンジチェック</h3>
     <p>体験の最後に、お子さま自身が5つの項目をふりかえります。作品の出来ばえではなく、どんな力を使えたかを見る時間です。</p>
-    <table class="tbl" style="margin-top:16px">
-      <tr><th>ことばで伝える力</th><td>自分の考えをまとめて、AIにうまく伝えられた（論理的思考力・コミュニケーション力）</td></tr>
-      <tr><th>トライ＆エラー力</th><td>うまくいかなくてもAIに聞きながら、何度も試すことができた（粘り強さ・課題解決力）</td></tr>
-      <tr><th>アイデア発想力</th><td>AIと話して思いついた新しいアイデアを形にできた（創造力・柔軟な思考）</td></tr>
-      <tr><th>プレゼン＆シェア力</th><td>工夫したところを、保護者やみんなに伝えられた（表現力・自己肯定感）</td></tr>
-      <tr><th>探求＆ひらめき力</th><td>AIに質問したり調べながら、自分の考えを深められた（好奇心・探究心）</td></tr>
-    </table>
+    <p>ふりかえるのは、伝える・何度も試す・思いつく・発表する・調べて深める、の5つです。SIGNONが授業で育てている<a href="learning.html" style="color:var(--blue-deep);text-decoration:underline">「5つの未来スキル」</a>（表現力・探究力・協働力・倫理的思考力・創造力）の入口になります。</p>
     <p style="color:var(--muted);font-size:14px;margin-top:14px">チェックの数に応じて「名人級」「達人級」「マスター級」とレベルをお伝えします。いくつチェックがついても、その日の取り組みを認めるための仕組みです。</p>
 
     <h3 class="blk">保護者の方へのお願い</h3>
     <p>お子さまが悩んでいるときは、すぐに答えを教えるのではなく、「どうしたらうまくいくかな？」と一緒に考える時間を大切にしてください。試行錯誤を楽しむ経験が、AI時代の思考力・創造力を育てます。</p>
 
-    <h3 class="blk">体験でつくるもの</h3>
-    <p>下の4つから、お子さまの興味に合わせて1つ選んでつくります。入会後は年間カリキュラムに沿って進みますので、体験はその入口にあたります。</p>
-  </div>
-</section>
-
-<section class="bg-tint">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-art.jpg" width="960" height="503" alt="AIと一緒につくったイラスト作品の例" loading="lazy"></div><div class="menu-body"><span class="no">01</span><h3>画像生成（デジタルアート）</h3><p>頭の中のイメージを言葉にして、絵として出力します。</p><div class="think-point"><b>思考のポイント</b>「どう言えば伝わるか」を何度も言い換える練習になります。</div></div></div>
-      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-video.jpg" width="960" height="503" alt="AIで生成した素材を動画に組み立てている画面" loading="lazy"></div><div class="menu-body"><span class="no">02</span><h3>動画生成</h3><p>伝えたい流れを考えて、短い動画に組み立てます。</p><div class="think-point"><b>思考のポイント</b>順番を変えると伝わり方が変わることに気づきます。</div></div></div>
-      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-3d.jpg" width="960" height="503" alt="3Dでつくったキャラクターの制作画面" loading="lazy"></div><div class="menu-body"><span class="no">03</span><h3>3Dモデル作成</h3><p>立体の形を言葉で伝えて、画面の中に立ち上げていきます。</p><div class="think-point"><b>思考のポイント</b>見えている面だけでなく、裏側や奥行きまで考える必要があります。</div></div></div>
-      <div class="menu-card"><div class="menu-visual"><img src="assets/menu-game.jpg" width="960" height="503" alt="自分で設計したゲーム画面の例" loading="lazy"></div><div class="menu-body"><span class="no">04</span><h3>ゲーム作成</h3><p>ルールを自分で決めて、遊べる形にしていきます。</p><div class="think-point"><b>思考のポイント</b>思いどおりに動かない理由を探す時間が長くなります。</div></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h3 class="blk">お申し込み</h3>
-    <table class="tbl">
-      <tr><th>参加費</th><td>平日クラス体験：<span class="price">無料</span><br>土曜スペシャル体験：<span class="price">無料</span></td></tr>
-      <tr><th>所要時間</th><td>60分</td></tr>
-      <tr><th>対象</th><td>小学1〜6年生（パソコン経験不要）</td></tr>
-      <tr><th>持ち物</th><td>不要</td></tr>
-      <tr><th>お申し込み方法</th><td>LINEから（1分で予約完了・リッチメニューから申し込めます）</td></tr>
-    </table>
-    <p style="margin-top:22px">ご不明な点は<a href="faq.html">よくあるご質問</a>にまとめています。</p>
-    <p style="text-align:center;margin-top:30px"><a class="btn big" href="https://lin.ee/aRtq0U8">まずは体験から<span class="sub">LINEから1分で予約完了</span></a></p>
+    <p style="margin-top:30px">体験や入会について、詳しくは<a href="faq.html" style="color:var(--blue-deep);text-decoration:underline">よくあるご質問</a>と<a href="price.html" style="color:var(--blue-deep);text-decoration:underline">料金ページ</a>をご覧ください。</p>
   </div>
 </section>
 <section class="final">
   <div class="wrap">
     <h2>ご不明な点はお気軽にご相談ください。</h2>
     <p>LINEからのご質問だけでも構いません。お子さまの様子に合わせてご案内します。</p>
-    <a class="btn big" href="https://lin.ee/aRtq0U8">まずは体験から<span class="sub">LINEから1分で予約完了・リッチメニューから申し込めます</span></a>
+    <a class="btn big" href="https://lin.ee/aRtq0U8">無料体験を予約する<span class="sub">LINEから1分で予約完了・リッチメニューから申し込めます</span></a>
   </div>
 </section>
 
@@ -513,7 +516,7 @@ footer .f-bottom a{text-decoration:underline;text-underline-offset:3px}
         <img src="assets/logo-yoko-trim.png" width="767" height="220" alt="SIGNON サイノーン">
         <p>小学生のためのAI教室<br>Studio for Thinking<br>答えではなく、問いを。</p>
       </div>
-      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
+      <div class="f-nav"><div><h4>SIGNONについて</h4><a href="about.html">SIGNONとは</a><a href="teaching.html">指導体制</a><a href="teaching.html">講師について</a></div><div><h4>学びについて</h4><a href="learning.html">SIGNONの学び方</a><a href="course.html">コース・カリキュラム</a></div><div><h4>スクールについて</h4><a href="schools.html">教室一覧</a><a href="price.html">料金・スクールシステム</a><a href="parents.html">保護者の方へ</a><a href="trial.html">無料体験レッスン</a><a href="faq.html">よくあるご質問</a></div></div>
     </div>
     <div class="f-bottom">
       <span>東京都渋谷区代々木4-33-10 トーシンビルB2</span>
